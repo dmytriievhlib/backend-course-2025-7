@@ -1,0 +1,176 @@
+{
+  "info": {
+    "name": "Inventory Service (Lab6)",
+    "_postman_id": "b47ac3de-77c9-45c1-9cdd-444exampleid",
+    "description": "Postman колекція для лабораторної роботи №6 — Створення сервісу інвентаризації",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "1. Register new inventory item",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "inventory_name",
+              "value": "Ноутбук",
+              "type": "text"
+            },
+            {
+              "key": "description",
+              "value": "Lenovo IdeaPad 3",
+              "type": "text"
+            },
+            {
+              "key": "photo",
+              "type": "file",
+              "src": ""
+            }
+          ]
+        },
+        "url": {
+          "raw": "http://localhost:3000/register",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["register"]
+        }
+      }
+    },
+    {
+      "name": "2. Get all inventory items",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "http://localhost:3000/inventory",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["inventory"]
+        }
+      }
+    },
+    {
+      "name": "3. Get item by ID",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "http://localhost:3000/inventory/1",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["inventory", "1"]
+        }
+      }
+    },
+    {
+      "name": "4. Update item info",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"name\": \"Ноутбук HP\",\n    \"description\": \"Оновлений опис\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:3000/inventory/1",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["inventory", "1"]
+        }
+      }
+    },
+    {
+      "name": "5. Get item photo",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "http://localhost:3000/inventory/1/photo",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["inventory", "1", "photo"]
+        }
+      }
+    },
+    {
+      "name": "6. Update item photo",
+      "request": {
+        "method": "PUT",
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "photo",
+              "type": "file",
+              "src": ""
+            }
+          ]
+        },
+        "url": {
+          "raw": "http://localhost:3000/inventory/1/photo",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["inventory", "1", "photo"]
+        }
+      }
+    },
+    {
+      "name": "7. Delete inventory item",
+      "request": {
+        "method": "DELETE",
+        "url": {
+          "raw": "http://localhost:3000/inventory/1",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["inventory", "1"]
+        }
+      }
+    },
+    {
+      "name": "8. Search item by ID",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/x-www-form-urlencoded"
+          }
+        ],
+        "body": {
+          "mode": "urlencoded",
+          "urlencoded": [
+            {
+              "key": "id",
+              "value": "1",
+              "type": "text"
+            },
+            {
+              "key": "has_photo",
+              "value": "true",
+              "type": "text"
+            }
+          ]
+        },
+        "url": {
+          "raw": "http://localhost:3000/search",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["search"]
+        }
+      }
+    }
+  ]
+}
